@@ -1,0 +1,10 @@
+{
+  "challenge_module": "KuperbergQuadrilateral.Challenge",
+  "solution_module": "KuperbergQuadrilateral.Solution",
+  "theorem_names": [
+    "KuperbergQuadrilateral.kuperberg_quadrilateral_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

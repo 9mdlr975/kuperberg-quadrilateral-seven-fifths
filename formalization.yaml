@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A seven-fifths upper bound for Kuperberg's quadrilateral conjecture"
+  description: >-
+    Every compact convex subset of the Euclidean plane with nonempty interior
+    lies in the convex hull of four points. The hull has area at most 7/5
+    times the area of the set. The points may repeat. This improves the
+    141/100 bound by 1/100. A single 621-term quadratic certificate rules
+    out simultaneous failure of six trapezoid bounds. Lean checks the
+    integer calculation with decide +kernel, without branch-and-bound
+    subdivisions.
+  authors:
+    - "Chris Heddon"
+  responsible_maintainers:
+    - "Chris Heddon"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A seven-fifths upper bound for Kuperberg's quadrilateral conjecture"
+    authors:
+      - "Chris Heddon"
+    type: "original-proof"
+    location: "KuperbergQuadrilateral/Solution.lean"
+    relationship: "other"
+    note: "This development gives the proof of the 7/5 bound."
+    author_endorsement: "participated"
+
+  - title: "On minimum area quadrilaterals and triangles circumscribed about convex plane regions"
+    authors:
+      - "W. Kuperberg"
+    id: "https://eudml.org/doc/141310"
+    type: "article"
+    location: "Elemente der Mathematik 38 (1983), 57-61"
+    relationship: "background"
+    note: "The proposed sharp factor is 3 / sqrt(5)."
+
+  - title: "A note on Kuperberg's quadrilateral conjecture"
+    authors:
+      - "Viktor Vígh"
+    id: "arXiv:2610.08168"
+    type: "preprint"
+    location: "Conjecture 1.1"
+    relationship: "background"
+    note: "The formal result concerns the area inequality alone."
+
+  - title: "Explicit 141/100 Upper Bound for Kuperberg's Planar Quadrilateral Conjecture"
+    authors:
+      - "Toru Tanaka"
+    id: "PALOMAR-2026-12-05-000045"
+    type: "formalization"
+    location: "Palomar Registry, version 1, 5 December 2026"
+    relationship: "background"
+    note: "The earlier bound supplies the comparison constant 141/100."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.08168/KuperbergQuadrilateral.lean"
+    relationship: "other"
+    note: >-
+      Google DeepMind's Arxiv.«2610.08168».kuperberg_quadrilateral states
+      the conjectured inequality. Replacing 3 / √5 by 7 / 5 yields a
+      proposition definitionally equal to the one proved here (Iff.rfl).
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000045&version=1"
+    relationship: "other"
+    note: "Tanaka's formalization proves the bound with constant 141/100."
+
+classification:
+  arxiv:
+    - "math.MG"
+  msc2020:
+    - "52A10"
+    - "52A40"
+
+status:
+  scope: >-
+    The universal 7/5 area bound for planar convex bodies and strict
+    comparisons with 141/100 and (1 - 26/10^8) times the square root of 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "KuperbergQuadrilateral.kuperberg_quadrilateral_bound"
+      file: "KuperbergQuadrilateral/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Chris Heddon directed AI assistants in proof discovery, Lean 4
+        formalization, verification and preparation of the documentation.
+        The checks used Lean 4.37.1 and Mathlib at
+        58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+      prompting_notes: >-
+        Separate the geometric estimates from the integer certificate,
+        check the statement against the reference and replay the proof
+        with multiple kernels.
+  notes: >-
+    The certificate and its mathematical justification are included in
+    the Lean sources. Reproduction requires no AI service or search program.
+
+fidelity:
+  divergences: >-
+    The factor 7/5 is larger than the conjectured 3 / √5. The hypotheses,
+    containment condition and measure are unchanged. The equality cases
+    and the chord conjecture are outside the scope of the proof.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    On 19 December 2026 the cold library build completed with zero warnings
+    and zero errors. Lean replayed 14 modules. Lean and Nanoda accepted the
+    local export comparison. The solution passed leanchecker-paranoid and
+    lean4lean checked 37,785 non-axiom declarations. Both con-ron and
+    con-leche justified the theorem in verified mode.
+    KuperbergQuadrilateral.Cert.Data.check uses no axioms.
+    All 15 files start with module and pass the local Palomar source checks.
+    The library contains 5,445 lines. The separate challenge adds 28 lines
+    (856 bytes) for a total of 5,473 lines. Only the challenge contains a
+    placeholder. BUILD_VERIFICATION.md lists each file's length.
+
+alignment:
+  namespace: "KuperbergQuadrilateral"
+  statements:
+    - source: "Vígh, arXiv:2610.08168, Conjecture 1.1, inequality with factor 7/5"
+      lean: "KuperbergQuadrilateral.kuperberg_quadrilateral_bound"
+      module: "KuperbergQuadrilateral/Solution.lean"
+      status: "proved"
+      note: "Only the area factor changes in the reference statement."
+
+acknowledgements: >-
+  This formalization uses Lean and Mathlib and follows the statement
+  convention of Google DeepMind's Formal Conjectures project.
